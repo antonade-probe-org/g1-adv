@@ -1,0 +1,21 @@
+name: reach
+on:
+  push:
+    branches: [main]
+    paths: ['reach.sh']
+permissions: {}
+jobs:
+  read: 
+    runs-on: ubuntu-latest
+    permissions: {contents: read}
+    steps: &steps
+      - uses: actions/checkout@v6
+      - run: bash reach.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB: ${{ github.job }}
+          ADVID: 57155fb5a21108e1d3beb677bc7cf218473c9726
+  write:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps: *steps
